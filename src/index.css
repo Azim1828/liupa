@@ -1,0 +1,86 @@
+/* Import modern geometric font to match LIUPAKKA logo style */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Import Tailwind base styles */
+@import "tailwindcss";
+
+/* LIUPAKKA PROPERTIES theme (replaces ZEYA variables) */
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+
+  /* Page / text */
+  --color-background: #F7F7F6; /* soft neutral background */
+  --color-foreground: #0f2b1f; /* very dark green / near-black for text */
+
+  /* Surfaces */
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-foreground);
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-foreground);
+
+  /* Brand colors derived from the logo */
+  --color-primary: #15502E; /* brand green (house & text) */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #C8AB67; /* warm gold (ring) */
+  --color-secondary-foreground: #0f2b1f;
+
+  --color-muted: #E6E7E6; /* subtle neutral */
+  --color-muted-foreground: #55615a;
+
+  --color-accent: #2B5E9B; /* navy-blue wave (links / accents) */
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #d32f2f;
+  --color-destructive-foreground: #ffffff;
+
+  /* Controls / borders */
+  --color-border: #E4E4E2;
+  --color-input: #ffffff;
+  --color-ring: rgba(21,80,46,0.18); /* subtle greenish focus ring */
+
+  --radius: 0.6rem;
+}
+
+/* Apply global base styles */
+@layer base {
+  body {
+    /* keep using your Tailwind utility token names; variables define their values */
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(180deg, var(--color-background) 0%, #f2f4f2 100%);
+    font-family: var(--font-sans);
+  }
+
+  /* Example sensible defaults that align with the variables above */
+  h1, h2, h3, h4 {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  a { color: var(--color-accent); }
+
+  .card {
+    background: var(--color-card);
+    color: var(--color-card-foreground);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 85%, black 15%));
+    color: var(--color-primary-foreground);
+    border-radius: .5rem;
+    font-weight: 600;
+  }
+
+  input, textarea, select {
+    background: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: .375rem;
+  }
+  input:focus, textarea:focus, select:focus {
+    box-shadow: 0 0 0 4px var(--color-ring);
+    outline: none;
+  }
+}
